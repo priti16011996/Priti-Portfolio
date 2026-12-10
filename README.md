@@ -4,8 +4,7 @@ A modern and responsive **Full Stack Developer Portfolio** built with **React.js
 
 ## Live Website
 
-🌐 **Portfolio:https://www.linkedin.com/in/priti-maurya16/
-
+🌐 **Portfolio:https://singular-stroopwafel-b5b591.netlify.app/
 ## Features
 
 * Responsive design for desktop, tablet, and mobile
