@@ -1,31 +1,237 @@
+/* =========================================
+   PROJECTS SECTION
+========================================= */
+
 #projects {
   width: 100%;
-  height: 100vh;
+  min-height: 550px;
+
+  padding: 80px 4% 100px;
+
+  box-sizing: border-box;
+  position: relative;
+
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-direction: column;
-  gap: 30px;
-  overflow: hidden;
+  align-items: center;
+
+  background: #101112;
 }
+
+/* =========================================
+   PROJECT HEADING
+========================================= */
+
+#project-heading {
+  width: 100%;
+  text-align: center;
+
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.3;
+
+  margin: 0 auto 55px;
+  padding: 0 10px;
+
+  background: linear-gradient(90deg, #b52b45, #d58a9b, #ffffff);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
+}
+
+/* =========================================
+   SLIDER WRAPPER
+========================================= */
+
+.slider-wrapper {
+  width: 100%;
+  max-width: 1500px;
+
+  position: relative;
+
+  padding: 0 55px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PROJECT SLIDER
+========================================= */
 
 .slider {
   width: 100%;
-  height: 300px;
+
   display: flex;
-  align-items: center;
-  flex-direction: row;
+  flex-wrap: nowrap;
+
+  gap: 24px;
+
+  overflow-x: auto;
   overflow-y: hidden;
-  overflow-x: scroll;
-  gap: 30px;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
   scrollbar-width: none;
-  padding: 20px;
+  -ms-overflow-style: none;
+
+  padding: 10px 3px 20px;
+  box-sizing: border-box;
 }
 
-#project-heading {
-  font-size: 4vmax;
-  background: linear-gradient(to right, #9b1529, white);
-  background-clip: text;
-  color: transparent;
-  text-align: center;
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================
+   PROJECT CARDS
+========================================= */
+
+.slider > * {
+  flex: 0 0 calc((100% - 48px) / 3);
+
+  min-width: 0;
+
+  scroll-snap-align: start;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
+.project-arrow {
+  position: absolute;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  z-index: 20;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(77, 181, 255, 0.5);
+  border-radius: 50%;
+
+  background: #171c21;
+  color: #4db5ff;
+
+  font-size: 21px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* Left Navigation */
+
+.prev-arrow {
+  left: 0;
+}
+
+/* Right Navigation */
+
+.next-arrow {
+  right: 0;
+}
+
+/* Hover */
+
+.project-arrow:hover {
+  background: #4db5ff;
+  color: #101112;
+
+  border-color: #4db5ff;
+
+  box-shadow: 0 0 18px rgba(77, 181, 255, 0.3);
+
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Click */
+
+.project-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 1024px) {
+  #projects {
+    padding: 70px 3% 80px;
+  }
+
+  #project-heading {
+    margin-bottom: 40px;
+  }
+
+  .slider-wrapper {
+    padding: 0 48px;
+  }
+
+  .slider > * {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+
+  .slider {
+    gap: 24px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 600px) {
+  #projects {
+    padding: 55px 15px 70px;
+    min-height: auto;
+  }
+
+  #project-heading {
+    font-size: 28px;
+    line-height: 1.4;
+    margin-bottom: 30px;
+  }
+
+  .slider-wrapper {
+    padding: 0 38px;
+  }
+
+  .slider {
+    gap: 18px;
+  }
+
+  .slider > * {
+    flex: 0 0 100%;
+  }
+
+  .project-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+  #project-heading {
+    font-size: 24px;
+  }
+
+  .slider-wrapper {
+    padding: 0 35px;
+  }
 }
