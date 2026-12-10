@@ -42,7 +42,9 @@ function Contact() {
                 <img src={contact} alt="contact-us"></img>
             </div>
             <div className="right-contact">
+
                 <form action="https://formspree.io/f/xoeadegk" method="POST">
+                    <h1>Contact Us</h1>
                     <input type="text" placeholder='Please Enter Your Name' name="name" id="name" />
                     <input type="text" placeholder='Please Enter Your Email' name='email' id="email" />
                     <textarea name="message" id="message" placeholder='message'></textarea>

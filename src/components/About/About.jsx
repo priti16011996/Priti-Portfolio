@@ -1,5 +1,7 @@
-import React from "react";
+
+import React, { useRef } from "react";
 import "./About.css";
+
 import Card from "../Card/Card";
 
 import mern from "../../assets/mern.png";
@@ -13,160 +15,284 @@ import { ScrollTrigger } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
 
 function About() {
+
+    const aboutRef = useRef(null);
+
     useGSAP(() => {
-        gsap.from(".circle", {
-            x: -100,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.8,
 
+        const tl = gsap.timeline({
             scrollTrigger: {
-                trigger: ".circle",
-                scroll: "body",
-                scrub: 2,
-                start: "top 80%",
-                end: "bottom 30%",
-            },
+                trigger: ".about-left",
+                start: "top 75%",
+                toggleActions: "play none none reverse"
+            }
         });
-        gsap.from(".line", {
-            x: -100,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.8,
 
-            scrollTrigger: {
-                trigger: ".line",
-                scroll: "body",
-                scrub: 2,
-                start: "top 80%",
-                end: "bottom 30%",
-            },
-        });
-        gsap.from(".about-details h1", {
-            x: -100,
+        tl.from(".about-section", {
+            x: -40,
             opacity: 0,
-            duration: 1,
-            stagger: 1,
-
-            scrollTrigger: {
-                trigger: ".about-details h1",
-                scroll: "body",
-                scrub: 2,
-                start: "top 60%",
-                end: "bottom 30%",
-            },
+            duration: 0.8,
+            stagger: 0.25,
+            ease: "power2.out"
         });
-        gsap.from(".about-details ul", {
-            y: -100,
-            opacity: 0,
-            duration: 1,
-            stagger: 1,
 
-            scrollTrigger: {
-                trigger: ".about-details ul",
-                scroll: "body",
-                scrub: 2,
-                start: "top 60%",
-                end: "bottom 30%",
-            },
-        });
         gsap.from(".about-right", {
-            x: 100,
+            x: 60,
             opacity: 0,
             duration: 1,
-            stagger: 1,
-
+            ease: "power2.out",
             scrollTrigger: {
                 trigger: ".about-right",
-                scroll: "body",
-                scrub: 2,
-                start: "top 60%",
-                end: "bottom 30%",
-            },
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            }
         });
-    });
+
+        gsap.from(".timeline-marker", {
+            scale: 0,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.3,
+            ease: "back.out(1.7)",
+            scrollTrigger: {
+                trigger: ".about-timeline",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+    }, { scope: aboutRef });
 
     return (
-        <div id="about">
-            <div className="about-left">
-                <div className="circle-line">
-                    <div className="circle"></div>
 
-                    <div className="line"></div>
+        <section id="about" ref={aboutRef}>
 
-                    <div className="circle"></div>
+            {/* Section Heading */}
 
-                    <div className="line"></div>
+            <div className="about-heading">
 
-                    <div className="circle"></div>
-                </div>
+                <span>GET TO KNOW ME</span>
 
-                <div className="about-details">
-                    <div className="personal-details">
-                        <h1>Personal Details</h1>
+                <h1>
+                    About <span>Me</span>
+                </h1>
 
-                        <ul>
-                            <li>
-                                <span>Name</span> : Priti Maurya
-                            </li>
+                <p>
+                    My professional journey, education
+                    and technical expertise.
+                </p>
 
-                            <li>
-                                <span>Designation</span> : Software Developer
-                            </li>
-
-                            <li>
-                                <span>Experience</span> : 4+ years
-                            </li>
-
-                            <li>
-                                <span>Gender</span> : Female
-                            </li>
-
-                            <li>
-                                <span>Languages</span> : Hindi, English
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div className="education-details">
-                        <h1>Education</h1>
-
-                        <ul>
-                            <li>
-                                <span>Masters</span> : MCA
-                            </li>
-
-                            <li>Institute of Engineering and Technology</li>
-
-                            <li>
-                                <span>Graduation</span> : B.Sc(Hons)
-                            </li>
-
-                            <li>Banaras Hindu University (ISC Main Campus)</li>
-                        </ul>
-                    </div>
-
-                    <div className="skills">
-                        <h1>Skills</h1>
-
-                        <ul>
-                            <li>HTML | CSS | Bootstrap | jQuery</li>
-                            <li>JavaScript | PHP</li>
-                            <li>Node.js | Express.js | React.js</li>
-                            <li>MySQL | MongoDB | Redis</li>
-                            <li>Scalable REST APIs</li>
-                            <li>Docker | AWS | Microservices</li>
-                        </ul>
-                    </div>
-                </div>
             </div>
 
-            <div className="about-right">
-                <Card title="MERN Stack Developer" image={mern} />
-                <Card title="Backend Developer" image={BackendDev} />
-                <Card title="PHP Developer" image={PHPDev} />
+            <div className="about-container">
+
+                {/* LEFT SIDE */}
+
+                <div className="about-left">
+
+                    <div className="about-timeline">
+
+                        {/* Personal Details */}
+
+                        <div className="about-section">
+
+                            <div className="timeline-marker"></div>
+
+                            <div className="about-info">
+
+                                <h2>Personal Details</h2>
+
+                                <div className="info-list">
+
+                                    <p>
+                                        <span>Name</span>
+                                        <strong>Priti Maurya</strong>
+                                    </p>
+
+                                    <p>
+                                        <span>Designation</span>
+                                        <strong>Software Developer</strong>
+                                    </p>
+
+                                    <p>
+                                        <span>Experience</span>
+                                        <strong>4+ years</strong>
+                                    </p>
+
+                                    <p>
+                                        <span>Languages</span>
+                                        <strong>Hindi, English</strong>
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {/* Education */}
+
+                        <div className="about-section">
+
+                            <div className="timeline-marker"></div>
+
+                            <div className="about-info">
+
+                                <h2>Education</h2>
+
+                                <div className="education-item">
+
+                                    <h3>MCA</h3>
+
+                                    <p>
+                                        Institute of Engineering and Technology
+                                    </p>
+
+                                    <span>Post Graduation</span>
+
+                                </div>
+
+                                <div className="education-item">
+
+                                    <h3>B.Sc (Hons)</h3>
+
+                                    <p>
+                                        Banaras Hindu University
+                                    </p>
+
+                                    <span>Graduation</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {/* Skills */}
+
+
+                        {/* Technical Skills */}
+
+                        <div className="about-section">
+
+                            <div className="timeline-marker"></div>
+
+                            <div className="about-info">
+
+                                <h2>Technical Expertise</h2>
+
+                                <div className="skills-list">
+
+                                    <div className="skill-group">
+                                        <span>Frontend Development</span>
+                                        <p>
+                                            HTML5, CSS3, JavaScript, React.js,
+                                            Bootstrap, Tailwind CSS
+                                        </p>
+                                    </div>
+
+                                    <div className="skill-group">
+                                        <span>Backend Development</span>
+                                        <p>
+                                            Node.js, Express.js, PHP,
+                                            REST APIs, Authentication,
+                                            API Integration
+                                        </p>
+                                    </div>
+
+                                    <div className="skill-group">
+                                        <span>Agentic AI & LLMs</span>
+                                        <p>
+                                            LangChain, LangGraph, AI Agents,
+                                            Multi-Agent Systems, Tool Calling,
+                                            Gemini, OpenAI, Groq
+                                        </p>
+                                    </div>
+
+                                    <div className="skill-group">
+                                        <span>RAG & Vector Databases</span>
+                                        <p>
+                                            Retrieval-Augmented Generation (RAG),
+                                            Embeddings, Document Processing,
+                                            Qdrant, Vector Search
+                                        </p>
+                                    </div>
+
+                                    <div className="skill-group">
+                                        <span>MCP & AI Integrations</span>
+                                        <p>
+                                            Model Context Protocol (MCP),
+                                            AI Tool Integration,
+                                            External API Integrations
+                                        </p>
+                                    </div>
+
+                                    <div className="skill-group">
+                                        <span>Databases & Caching</span>
+                                        <p>
+                                            MongoDB, MySQL, Redis,
+                                            Mongoose, Database Indexing
+                                        </p>
+                                    </div>
+
+                                    <div className="skill-group">
+                                        <span>System Architecture</span>
+                                        <p>
+                                            Microservices, Distributed Systems,
+                                            Scalable Architecture,
+                                            Event-Driven Architecture
+                                        </p>
+                                    </div>
+
+                                    <div className="skill-group">
+                                        <span>Cloud & DevOps</span>
+                                        <p>
+                                            AWS, Docker, Git, GitHub Actions,
+                                            CI/CD, Nginx, Deployment
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+                {/* RIGHT SIDE */}
+
+                <div className="about-right">
+
+                    <div className="about-card">
+                        <Card
+                            title="MERN Stack Developer"
+                            image={mern}
+                        />
+                    </div>
+
+                    <div className="about-card">
+                        <Card
+                            title="Backend Developer"
+                            image={BackendDev}
+                        />
+                    </div>
+
+                    <div className="about-card">
+                        <Card
+                            title="PHP Developer"
+                            image={PHPDev}
+                        />
+                    </div>
+
+                </div>
+
             </div>
-        </div>
+
+        </section>
     );
 }
 

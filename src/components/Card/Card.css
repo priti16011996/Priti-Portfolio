@@ -1,55 +1,182 @@
 .card {
   width: 90%;
   max-width: 400px;
-  height: 170px;
-  background-color: rgb(20, 26, 31);
+  height: 220px;
+
   position: relative;
   overflow: hidden;
-  border-radius: 10px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  box-shadow:
-    2px 2px 10px black,
-    2px 2px 20px black;
-  border-radius: 10px;
-  transition: all 0.2s;
-  cursor: pointer;
-  color: rgb(80, 167, 207);
+
   flex-shrink: 0;
-  padding: 10px;
+  box-sizing: border-box;
+
+  background: #141a1f;
+  color: #50a7cf;
+
+  border: 1px solid rgba(77, 181, 255, 0.12);
+  border-radius: 14px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+  cursor: pointer;
+
+  transition: all 0.35s ease;
 }
 
 .card:hover {
+  border-color: #4db5ff;
+
   box-shadow:
-    2px 2px 10px rgb(89, 172, 228),
-    2px 2px 20px rgb(87, 175, 226);
+    0 5px 20px rgba(77, 181, 255, 0.2),
+    0 0 30px rgba(77, 181, 255, 0.1);
 }
 
-.hover-card img {
-  width: 95%;
-  filter: drop-shadow(2px 2px 10px black);
+.card > h1 {
+  position: relative;
+  z-index: 1;
+
+  padding: 15px;
+  text-align: center;
+
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 800;
+
+  transition: opacity 0.3s ease;
 }
 
 .hover-card {
-  width: 100%;
-  height: 100%;
-  background-color: linear-gradient(
-    to top,
-    rgb(75, 178, 218, 0.486),
-    rgb(20, 26, 31, 0.489)
-  );
   position: absolute;
-  bottom: 0;
+  inset: 0;
+
   transform: translateY(100%);
-  transition: all 0.5s ease-in-out;
+  transition: transform 0.5s ease;
+
+  background: rgba(15, 20, 28, 0.96);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(7px);
 }
 
-.card:hover .hover-card {
-  transform: translateY(0%);
+.card:hover .hover-card,
+.card:focus-within .hover-card {
+  transform: translateY(0);
+}
+
+.card:hover > h1,
+.card:focus-within > h1 {
+  opacity: 0;
+}
+
+.hover-card > img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  opacity: 0.35;
+
+  filter: blur(1px);
+
+  transition: transform 0.5s ease;
+}
+
+.card:hover .hover-card > img {
+  transform: scale(1.08);
+}
+
+.card-overlay {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  gap: 10px;
+
+  box-sizing: border-box;
+}
+
+.card-overlay h2 {
+  color: #ffffff;
+  font-size: 21px;
+  margin: 0;
+}
+
+.card-overlay p {
+  color: #d0d8df;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.card-tech {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.card-tech span {
+  padding: 5px 9px;
+
+  background: rgba(77, 181, 255, 0.15);
+  color: #7acbff;
+
+  border: 1px solid rgba(77, 181, 255, 0.3);
+  border-radius: 20px;
+
+  font-size: 10px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.card-actions a {
+  padding: 8px 13px;
+
+  background: #4db5ff;
+  color: #101112;
+
+  border: 1px solid #4db5ff;
+  border-radius: 7px;
+
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
+}
+
+.card-actions a:hover {
+  background: transparent;
+  color: #4db5ff;
+}
+
+@media (max-width: 600px) {
+  .card {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .hover-card,
+  .hover-card img {
+    transition: none;
+  }
 }
