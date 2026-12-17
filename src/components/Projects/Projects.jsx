@@ -105,35 +105,41 @@ function Projects() {
                     <Card
                         title="MULTI-AGENT-AI-PLATFORM"
                         image={agent}
-                        url="https://github.com/priti16011996/cortext-AI"
+                        url=""
+                        github="https://github.com/priti16011996/cortext-AI"
                     />
                     <Card
                         title="ProConnect"
                         image={proConnect}
-                        url="https://github.com/priti16011996/proconnect"
+                        url=""
+                        github="https://github.com/priti16011996/proconnect"
                     />
                     <Card
                         title="Portfolio"
                         image={portfolio}
-                        url="https://github.com/priti16011996/Priti-Portfolio"
+                        url=""
+                        github="https://github.com/priti16011996/Priti-Portfolio"
                     />
 
                     <Card
                         title="Blogify"
                         image={blogify}
-                        url="http://blogify-env.eba-maxykcaw.ap-south-1.elasticbeanstalk.com/blog/6a21975a3f4b43df2629f9b1"
+                         url=""
+                        github="http://blogify-env.eba-maxykcaw.ap-south-1.elasticbeanstalk.com/blog/6a21975a3f4b43df2629f9b1"
                     />
 
                     <Card
                         title="Home Stay Listing"
                         image={homeStay}
-                        url="https://homestay-chgo.onrender.com/"
+                        url=""
+                        github="https://homestay-chgo.onrender.com/"
                     />
 
                     <Card
                         title="Talk-A-Tive"
                         image={talkATive}
-                        url="https://github.com/priti16011996/MERN-Chat-App"
+                        url=""
+                        github="https://github.com/priti16011996/MERN-Chat-App"
                     />
 
                     {/* <Card
